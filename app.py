@@ -49,6 +49,17 @@ if datos.empty:
     st.warning("No hay fechas con precios disponibles")
     st.stop()    
 
+precios = datos["Close"][tickers].dropna()
+if precios.empty:
+    st.warning("no hay fehcas con precios disponibles")
+    st.stop()
 
+# Calcular evolucion de cartera modelo
+precios_relativos = precios / precios.iloc[0]
+valores_activos = precios_relativos * pesos
+valor_portafolio = valores_activos.sum(axis=1)
+retorno_portafolio = (valor_portafolio/valor_portafolio.iloc[0] - 1) *100
 
-
+# Grafico de precios
+st.subheader("Precios de Cierre")
+st.line_chart(precios)
